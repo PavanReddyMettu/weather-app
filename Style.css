@@ -1,0 +1,250 @@
+/* === General Page Styles === */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url("https://www.pixelstalk.net/wp-content/uploads/2016/08/Nature-beautiful-desktop-images-cool.jpg") no-repeat center center/cover;
+    background-attachment: fixed;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+h1, .title {
+    margin: 20px 0;
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+/* === Login Page === */
+.login-container {
+    margin-top: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    text-align: center;
+}
+.login-container input {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+}
+.login-container button {
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background: #27ae60;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.login-container button:hover { background: #219150; }
+
+/* === Logout Button === */
+#logoutBtn, .logoutBtn {
+    padding: 8px 14px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #e74c3c;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+#logoutBtn:hover, .logoutBtn:hover { background: #c0392b; }
+
+/* === Weather Form === */
+.weatherForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.cityInput {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    font-size: 1rem;
+    min-width: 200px;
+}
+button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2ecc71;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+button:hover { background: #27ae60; }
+
+/* === Autocomplete Suggestions === */
+.suggestions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    background: rgba(255,255,255,0.9);
+    color: #000;
+    border-radius: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 10;
+}
+.suggestions li {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+.suggestions li:hover { background: #f0f0f0; }
+
+/* === Weather Card === */
+.weatherCard {
+    display: none;
+    flex-direction: column;
+    /* This is the key change: remove padding from the card itself */
+    padding: 0;
+    border-radius: 20px;
+    min-width: 420px;
+    max-width: 680px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    color: #fff;
+    animation: fadeIn 0.6s ease;
+}
+/* Apply padding to all direct children of weatherCard, except for the scrolling containers */
+.weatherCard > :not(.hourlyContainer):not(.dailyContainer) {
+    padding: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Weather Info === */
+.topRow {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+.cityDisplay {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.tempDisplay {
+    font-size: 2rem;
+    font-weight: 800;
+}
+.weatherEmoji { font-size: 2.5rem; }
+.separator {
+    height: 1px;
+    width: 100%;
+    background: rgba(255,255,255,0.25);
+    margin: 8px 0;
+    border-radius: 2px;
+}
+
+/* === Hourly Forecast Scroll === */
+.hourlyTitle { font-weight: 700; margin-bottom: 6px; width: 100%; text-align: left; }
+.hourlyContainer {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 10px 0;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+.hourlyContainer::-webkit-scrollbar, .dailyContainer::-webkit-scrollbar {
+    display: none;
+}
+.hourCard {
+    flex: 0 0 auto;
+    width: 90px;
+    border-radius: 12px;
+    padding: 10px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    scroll-snap-align: start;
+}
+
+/* === Daily Forecast Scroll === */
+.dailyTitle { font-weight: 700; margin: 8px 0; width: 100%; text-align: left; }
+.dailyContainer {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 10px 0;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+.dayCard {
+    flex: 0 0 auto;
+    width: 100px;
+    border-radius: 12px;
+    padding: 12px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    scroll-snap-align: start;
+}
+
+/* === Icons inside cards === */
+.hourCard img,
+.dayCard img {
+    width: 40px;
+    height: 40px;
+    margin: 6px auto;
+    display: block;
+}
+
+/* === Misc === */
+.error {
+    color: #ffdddd;
+    font-weight: 700;
+    text-align: center;
+}
+.attribution {
+    margin-top: 10px;
+    opacity: 0.85;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+    .weatherCard { min-width: 95%; }
+    .hourCard { width: 75px; }
+    .dayCard { width: 95px; }
+    .pavan .tempDisplay {
+        font-size: 1.6rem;
+    }
+    .pavan .small {
+        font-size: 0.7rem;
+    }
+    .pavan .infoRow {
+        font-size: 0.7rem;
+    }
+    .topRow {
+        flex-wrap: wrap;
+        padding-bottom: 10px;
+    }
+}

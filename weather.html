@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atmos — Weather</title>
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <div class="main-container">
+    <div class="top-container">
+      <h1 class="title">Atmos</h1>
+      <button id="logoutBtn" class="logoutBtn">Logout</button>
+    </div>
+
+    <form class="weatherForm" aria-label="Get weather by city">
+      <div class="autocomplete-container">
+        <input
+          type="text"
+          class="cityInput"
+          placeholder="Enter city (e.g. Mumbai)"
+          aria-label="City name"
+          autocomplete="off"
+        />
+        <ul class="suggestions" id="suggestions"></ul>
+      </div>
+      <button type="submit">Get Weather</button>
+    </form>
+    
+    <div class="weatherCard" style="display: none;" role="region" aria-live="polite"></div>
+  </div>
+
+  <script src="Script.js"></script>
+</body>
+</html>
